@@ -1,0 +1,215 @@
+:root {
+  --bg-color: #121212;
+  --surface-color: #1e1e1e;
+  --primary-color: #e0e0e0;
+  --accent-color: #bb86fc;
+  --text-color: #ffffff;
+  --text-secondary: #b0b0b0;
+  --transition-speed: 0.3s;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.5;
+  font-weight: 400;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#root {
+  width: 100%;
+  max-width: 1200px;
+  padding: 2rem;
+  margin: 0 auto;
+}
+
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding-top: 5vh;
+  gap: 2rem;
+  transition: all var(--transition-speed) ease;
+}
+
+/* Desktop Styles for Slide Effect */
+@media (min-width: 900px) {
+  .container {
+    flex-direction: row;
+    align-items: flex-start;
+    /* Maintain center alignment if only input is present? 
+       Actually, justify-content: center works best. 
+       When recipe is width:0, Input is centered.
+       When recipe grows, they share the space. */
+    justify-content: center; 
+    gap: 0; /* Gap handled by recipe margins for smoother anim */
+  }
+
+  .recipe-section {
+    display: block; /* Always part of DOM layout, just hidden via size */
+    max-width: 0;
+    opacity: 0;
+    padding: 0;
+    margin-left: 0;
+    overflow: hidden;
+    transform: translateX(50px);
+    transition: 
+      max-width 0.8s cubic-bezier(0.25, 0.8, 0.25, 1),
+      padding 0.8s cubic-bezier(0.25, 0.8, 0.25, 1),
+      margin 0.8s cubic-bezier(0.25, 0.8, 0.25, 1),
+      opacity 0.6s ease-out 0.2s,
+      transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s; /* luscious bounce */
+  }
+
+  .container.split-view .recipe-section {
+    max-width: 600px;
+    padding: 2rem;
+    margin-left: 2rem;
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Mobile: Stack them */
+@media (max-width: 899px) {
+  .recipe-section {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  
+  .container.split-view .recipe-section {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.input-section {
+  background: var(--surface-color);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 450px;
+  /* Ensure it doesn't shrink when recipe appears */
+  flex-shrink: 0; 
+  transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.title {
+  font-size: 2.5em;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--accent-color);
+  text-align: center;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+input[type="number"] {
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #2c2c2c;
+  color: var(--text-color);
+  font-size: 1.2rem;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.toggle-group {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.toggle-btn {
+  background: #2c2c2c;
+  border: 1px solid #333;
+  color: var(--text-secondary);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-btn.active {
+  background: var(--accent-color);
+  color: #000;
+  font-weight: bold;
+}
+
+.results {
+  margin-top: 2rem;
+  border-top: 1px solid #333;
+  padding-top: 1rem;
+  animation: fadeIn 0.5s ease;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.recipe-section h2 {
+  color: var(--accent-color);
+  margin-top: 0;
+}
+
+.recipe-steps {
+  list-style: none;
+  padding: 0;
+}
+
+.recipe-steps li {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.recipe-steps li::before {
+  content: "•";
+  color: var(--accent-color);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+/* Animations Logic */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.input-section {
+  animation: fadeIn 0.8s ease-out;
+}
